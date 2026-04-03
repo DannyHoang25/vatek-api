@@ -1,11 +1,11 @@
 import json
+import os
 import aio_pika
 
+RABBITMQ_URL = os.getenv("RABBITMQ_URL")
 
 async def publish(exchange_name: str, queue_name: str, body: dict) -> None:
-    connection = await aio_pika.connect_robust(
-        "amqp://scenecontrolai:scenecontrolai@192.168.1.71:5672/"
-    )
+    connection = await aio_pika.connect_robust(RABBITMQ_URL)
     async with connection:
         channel = await connection.channel()
         exchange = await channel.declare_exchange(

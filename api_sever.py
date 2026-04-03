@@ -9,9 +9,9 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-BE_BASE_URL = "http://45.76.177.161:8000"
-BE_INTERNAL_KEY = "ai-video-generation"
-API_KEY = "ai-video-sever"
+BE_BASE_URL = os.getenv("BE_BASE_URL")
+BE_INTERNAL_KEY = os.getenv("BE_INTERNAL_KEY")
+API_KEY = os.getenv("API_KEY")
 
 web_app = FastAPI()
 
